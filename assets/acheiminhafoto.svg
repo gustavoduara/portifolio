@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800">
+  <rect width="1280" height="800" fill="#14141f"/>
+  <g fill="none" stroke="#8b5cf6" stroke-width="10" stroke-linecap="round">
+    <path d="M500 190v-50h50M780 190v-50h-50M500 370v50h50M780 370v50h-50"/>
+  </g>
+  <g fill="none" stroke="#e53ea8" stroke-width="12" stroke-linecap="round">
+    <circle cx="640" cy="250" r="55"/>
+    <path d="M555 385c8-52 42-70 85-70s77 18 85 70"/>
+  </g>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <text x="640" y="545" font-size="72" font-weight="800" fill="#ececf4">Achei Minha Foto</text>
+    <text x="640" y="615" font-size="34" fill="#9a9ab0">Fotos de eventos encontradas por uma selfie</text>
+  </g>
+</svg>

@@ -7,8 +7,26 @@ const projetos = [
         imagem: './assets/serradrive.jpg',
         destaque: true,
         urlRepositorio: 'https://github.com/gustavoduara/SerraDrive',
+        urlOnline: 'https://serradrive-bqgdgcctg7hjh8cy.brazilsouth-01.azurewebsites.net',
+        aviso: 'Demonstração publicada no Azure. O primeiro acesso pode demorar um pouco.',
         stack: ['C#', '.NET 10', 'Angular 20', 'TypeScript', 'SQL Server', 'Docker'],
         descricao: 'Sistema web multiempresa para gestão de locadoras. A locadora controla frota, planos de cobrança, clientes, cupons, reservas e aluguéis com devolução; o cliente busca carros de todas as locadoras, reserva online e conversa com a locadora em tempo real (SignalR). Autenticação JWT, perfis de acesso, confirmação de e-mail, LGPD, testes automatizados (~89% de cobertura), CI no GitHub Actions e Docker.'
+    },
+    {
+        titulo: 'Achei Minha Foto',
+        etiqueta: '● Em desenvolvimento',
+        imagem: './assets/acheiminhafoto.svg',
+        urlRepositorio: 'https://github.com/gustavoduara/achei-minha-foto',
+        stack: ['.NET 10', 'Clean Architecture', 'PostgreSQL', 'Docker', 'xUnit', 'GitHub Actions'],
+        descricao: 'Plataforma em que fotógrafos publicam as fotos de um evento e os convidados encontram as suas enviando uma selfie. Já funcionam as contas, os eventos e o envio de fotos com marca d\'água, com testes unitários e de integração. A busca por rosto (Python) e a interface (Angular) são as próximas fases.'
+    },
+    {
+        titulo: 'Empilha (Hamburgueria Lab)',
+        etiqueta: '✓ Concluído',
+        imagem: './assets/empilha.jpg',
+        urlRepositorio: 'https://github.com/gustavoduara/hamburgueria-lab',
+        stack: ['React', 'TypeScript', 'Three.js', 'Remotion', 'Vite'],
+        descricao: 'Site de uma hamburgueria fictícia em que a pessoa monta o próprio hambúrguer e vê cada camada cair em 3D, da chapa até o embrulho. Tem modo leve para celulares. O pedido é apenas uma simulação.'
     },
     {
         titulo: 'Poke Lab',
@@ -46,24 +64,28 @@ const habilidades = [
     { grupo: 'Back-end', itens: [['cs', 'C#'], ['dotnet', '.NET'], ['java', 'Java'], ['nodejs', 'Node.js']] },
     { grupo: 'Front-end', itens: [['angular', 'Angular'], ['ts', 'TypeScript'], ['html', 'HTML'], ['css', 'CSS'], ['bootstrap', 'Bootstrap'], ['tailwind', 'Tailwind']] },
     { grupo: 'Bancos de dados', itens: [['mysql', 'MySQL'], ['postgres', 'Postgres'], ['sqlite', 'SQLite'], ['mongodb', 'MongoDB']] },
-    { grupo: 'Ferramentas', itens: [['docker', 'Docker'], ['git', 'Git'], ['github', 'GitHub'], ['githubactions', 'Actions']] }
+    { grupo: 'Ferramentas', itens: [['docker', 'Docker'], ['git', 'Git'], ['github', 'GitHub'], ['githubactions', 'Actions'], ['azure', 'Azure']] }
 ];
 
 function renderizarProjetos() {
     const grade = document.getElementById('projectGrid');
     grade.innerHTML = projetos.map(p => `
-        <a class="project reveal ${p.destaque ? 'featured' : ''}" href="${p.urlRepositorio}" target="_blank" rel="noopener">
-            <div class="p-img">
+        <article class="project reveal ${p.destaque ? 'featured' : ''}">
+            <a class="p-img" href="${p.urlOnline || p.urlRepositorio}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
                 <img src="${p.imagem}" alt="Imagem do projeto ${p.titulo}" loading="lazy">
                 ${p.etiqueta ? `<span class="tag-destaque">${p.etiqueta}</span>` : ''}
-            </div>
+            </a>
             <div class="p-body">
                 <div class="chips">${p.stack.map(s => `<span class="chip">${s}</span>`).join('')}</div>
                 <h3>${p.titulo}</h3>
                 <p>${p.descricao}</p>
-                <span class="p-link">Ver repositório <span>→</span></span>
+                ${p.aviso ? `<small class="muted">${p.aviso}</small>` : ''}
+                <div class="p-actions">
+                    ${p.urlOnline ? `<a class="btn btn-primary" href="${p.urlOnline}" target="_blank" rel="noopener">Ver online</a>` : ''}
+                    <a class="p-link" href="${p.urlRepositorio}" target="_blank" rel="noopener" aria-label="Ver repositório de ${p.titulo}">Ver repositório <span>→</span></a>
+                </div>
             </div>
-        </a>`).join('');
+        </article>`).join('');
 }
 
 function renderizarHabilidades() {
